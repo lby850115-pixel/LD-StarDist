@@ -42,7 +42,9 @@ Object-level and image-field-level morphology tables
 ```text
 LD-StarDist/
 ├── configs/                 # Paper inference and GT-evaluation parameters
-├── example_data/            # Synthetic public example
+├── example_data/
+│   ├── real_gt_bxpc3_019/   # One real image, GT, prediction, and metrics
+│   └── synthetic/           # Dependency-free installation test
 ├── ld_stardist/             # Reusable Python implementation
 ├── models/ld_stardist/      # Released StarDist model and thresholds
 ├── scripts/
@@ -78,12 +80,14 @@ pip install "cellpose==3.1.1"
 
 ## Quick start
 
-Run the released model on the included synthetic image:
+Run the released model on the included real LD-channel image:
 
 ```bash
 python scripts/infer.py \
-  --input example_data/synthetic_ld_example.tif \
-  --output outputs/quick_start
+  --input example_data/real_gt_bxpc3_019/input_ld_channel.tif \
+  --output outputs/real_example \
+  --config configs/gt_evaluation.yaml \
+  --channel 0
 ```
 
 For a directory of TIFF images:
@@ -198,10 +202,12 @@ selection and evaluation. They are not an independent external test result.
 
 ## Data availability
 
-The 43-image biological dataset and manual GT ROI files are not included in
-this public code release because they contain unpublished research data. A
-synthetic example is included to verify installation and file outputs. See
-[DATA_FORMAT.md](docs/DATA_FORMAT.md) for the expected input structure.
+One real LD-channel image, its manually curated GT, and the corresponding
+LD-StarDist prediction are included as a minimal reproducibility example. The
+remaining biological images and GT files are not included because they are part
+of an unpublished dataset. A synthetic example is retained only for
+installation testing. See [DATA_FORMAT.md](docs/DATA_FORMAT.md) for the expected
+input structure.
 
 ## Citation
 
