@@ -6,14 +6,14 @@ and morphology analysis in fluorescence confocal laser scanning microscopy
 
 The workflow uses a StarDist 2D model to localize candidate instances and then
 applies LD-oriented preprocessing, candidate filtering, and intensity-core mask
-refinement. Each retained LD receives a unique integer label, allowing
+refinement. Each retained LD receives a unique integer label, enabling
 object-level measurements of area, equivalent diameter, circularity,
 eccentricity, position, and fluorescence intensity.
 
 > **Scope.** This repository implements an LD-specific workflow built on
-> StarDist. It does not introduce a new neural-network architecture. The current
-> validation is internal and based on five manually curated ROI images acquired
-> under one CLSM protocol.
+> StarDist. It does not introduce a new neural-network architecture. One
+> manually curated real-image example is included for transparent inspection of
+> the input, labels, segmentation metrics, and morphology outputs.
 
 ## Workflow
 
@@ -28,41 +28,34 @@ StarDist candidate instances
     |
     +-- probability and NMS thresholds
     +-- area and intensity filtering
-    +-- 80th-percentile intensity-core refinement
+    +-- intensity-core refinement
     |
 Instance-label TIFF + boundary overlay
     |
-Object-level and image-field-level morphology tables
+Object-level and image-level morphology tables
 ```
 
-![Synthetic LD-StarDist example](docs/assets/synthetic_ld_example_overlay.png)
+![Real GT and LD-StarDist prediction](example_data/real_gt_bxpc3_019/gt_vs_ld_stardist.png)
 
 ## Repository contents
 
 ```text
 LD-StarDist/
-├── configs/                 # Paper inference and GT-evaluation parameters
-├── example_data/
-│   ├── real_gt_bxpc3_019/   # One real image, GT, prediction, and metrics
-│   └── synthetic/           # Dependency-free installation test
-├── ld_stardist/             # Reusable Python implementation
-├── models/ld_stardist/      # Released StarDist model and thresholds
-├── scripts/
-│   ├── infer.py             # LD-StarDist inference and morphology
-│   ├── evaluate_gt.py       # GT-based instance evaluation
-│   ├── run_baselines.py     # Tuned Cellpose or watershed baseline
-│   ├── rois_to_labels.py    # ImageJ ROI zip to instance-label TIFF
-│   ├── generate_synthetic_training_data.py
-│   └── train.py
-├── tests/
-├── MODEL_CARD.md
-└── docs/
+|-- configs/                 # Default and real-example inference parameters
+|-- example_data/
+|   `-- real_gt_bxpc3_019/   # One real image, GT, prediction, metrics, morphology
+|-- ld_stardist/             # Reusable Python implementation
+|-- models/ld_stardist/      # Released StarDist model and thresholds
+|-- scripts/                 # Inference, evaluation, training, and utilities
+|-- tests/
+|-- MODEL_CARD.md
+`-- docs/
 ```
 
 ## Installation
 
-The code was tested in the project environment with Python 3.11, TensorFlow
-2.15.1, StarDist 0.9.2, NumPy 1.26.4, and scikit-image 0.26.0.
+The code was tested with Python 3.11, TensorFlow 2.15.1, StarDist 0.9.2,
+NumPy 1.26.4, and scikit-image 0.26.0.
 
 ```bash
 git clone https://github.com/lby850115-pixel/LD-StarDist.git
@@ -86,7 +79,7 @@ Run the released model on the included real LD-channel image:
 python scripts/infer.py \
   --input example_data/real_gt_bxpc3_019/input_ld_channel.tif \
   --output outputs/real_example \
-  --config configs/gt_evaluation.yaml \
+  --config configs/real_example.yaml \
   --channel 0
 ```
 
@@ -96,7 +89,7 @@ For a directory of TIFF images:
 python scripts/infer.py \
   --input /path/to/tiff_directory \
   --output outputs/my_experiment \
-  --config configs/paper_inference.yaml \
+  --config configs/default_inference.yaml \
   --cell-counts /path/to/manual_cell_counts.csv \
   --pixel-size-um 0.12025
 ```
@@ -106,9 +99,9 @@ Outputs include:
 - `*_labels.tif`: integer instance-label image; 0 is background.
 - `*_overlay.png`: fluorescence image with LD boundaries.
 - `object_measurements.csv`: one row per segmented LD.
-- `image_summary.csv`: one row per image field.
+- `image_summary.csv`: one row per image.
 
-The optional cell-count CSV provides **field-level normalization**:
+The optional cell-count CSV provides field-level normalization:
 `LDs per cell = LD count in the field / manually recorded cells in the field`.
 It does not assign individual LDs to specific cells.
 
@@ -132,8 +125,7 @@ python scripts/train.py \
 
 Training a new model does not automatically reproduce the bundled weights
 because hardware, TensorFlow kernels, and stochastic augmentation can differ.
-Use the bundled model for direct reproduction of the released inference
-workflow.
+Use the bundled model for direct reproduction of the released workflow.
 
 ## GT evaluation
 
@@ -146,13 +138,13 @@ python scripts/rois_to_labels.py \
   --output gt/image_01_labels.tif
 ```
 
-Run LD-StarDist with the ROI-evaluation setting:
+Run inference and evaluation:
 
 ```bash
 python scripts/infer.py \
   --input images \
   --output predictions \
-  --config configs/gt_evaluation.yaml \
+  --config configs/real_example.yaml \
   --no-overlay
 
 python scripts/evaluate_gt.py \
@@ -161,59 +153,40 @@ python scripts/evaluate_gt.py \
   --output outputs/gt_metrics.csv
 ```
 
-The evaluation reports binary Dice, instance precision/recall/F1 at IoU 0.3
-and 0.5, centroid F1 within 5 pixels, object counts, and median object area.
-The greedy IoU matching is retained to reproduce the study's reported metrics.
+Evaluation includes binary Dice, instance precision/recall/F1 at IoU 0.3 and
+0.5, centroid F1 within 5 pixels, object counts, and median object area.
 
 ## Baselines
 
 ```bash
-# Traditional threshold/watershed
 python scripts/run_baselines.py \
   --method watershed \
   --input images \
   --output outputs/watershed
 
-# Tuned Cellpose baseline
 python scripts/run_baselines.py \
   --method cellpose \
   --input images \
   --output outputs/cellpose
 ```
 
-The fixed paper settings are documented in
-[REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md). They were selected for the
-reported BODIPY-stained CLSM dataset and may require revalidation for different
-probes, microscopes, bit depths, or pixel sizes.
-
-## Reported internal results
-
-On five manually curated ROI-based GT images, the fixed LD-StarDist workflow
-achieved:
-
-| Metric | Mean |
-|---|---:|
-| Binary Dice | 0.726 |
-| Instance F1 at IoU 0.5 | 0.525 |
-| Centroid F1 within 5 px | 0.770 |
-
-These values are internal estimates: the same five images informed parameter
-selection and evaluation. They are not an independent external test result.
+Fixed model and baseline settings are documented in
+[REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md). Parameters may require
+revalidation for different probes, microscopes, bit depths, or pixel sizes.
 
 ## Data availability
 
-One real LD-channel image, its manually curated GT, and the corresponding
-LD-StarDist prediction are included as a minimal reproducibility example. The
-remaining biological images and GT files are not included because they are part
-of an unpublished dataset. A synthetic example is retained only for
-installation testing. See [DATA_FORMAT.md](docs/DATA_FORMAT.md) for the expected
-input structure.
+One real LD-channel image, its manually curated GT, the corresponding
+LD-StarDist prediction, single-image metrics, and morphology tables are
+included as a minimal reproducibility example. Additional biological images,
+aggregate experimental results, manuscript files, and publication figures are
+intentionally excluded. See [DATA_FORMAT.md](docs/DATA_FORMAT.md) for the
+expected input structure.
 
 ## Citation
 
-The associated manuscript is in preparation. Until bibliographic details are
-available, cite this repository using `CITATION.cff`. The citation record will
-be updated after publication.
+Use `CITATION.cff` to cite this software. The citation record can be updated
+after the associated study is published.
 
 ## License and third-party software
 

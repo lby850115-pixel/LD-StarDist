@@ -30,7 +30,7 @@ class LDStarDistConfig:
 
 
 class LDStarDistPredictor:
-    """Load the StarDist model and apply the paper's LD-specific refinement."""
+    """Load the StarDist model and apply LD-specific refinement."""
 
     def __init__(
         self,

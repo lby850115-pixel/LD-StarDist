@@ -3,9 +3,8 @@
 ## Canonical model
 
 Use `models/ld_stardist/weights_best.h5`, `config.json`, and
-`thresholds.json`. The fixed model outperformed leave-one-image-out fine-tuning
-in the internal five-image comparison, so the fine-tuned folds are not part of
-the public release.
+`thresholds.json`. These files define the released model used by the public
+inference workflow.
 
 ## LD-StarDist parameters
 
@@ -22,10 +21,11 @@ Common settings:
 | Minimum normalized candidate mean intensity | 0.15 |
 | Intensity-core percentile | 80 |
 
-The GT evaluation removed final objects of 8 pixels or smaller. The 43-image
-morphology analysis removed final objects of 15 pixels or smaller to suppress
-very small residual puncta. The two configurations are kept separately to
-reproduce those analysis stages.
+The included real-image example removes final objects of 8 pixels or smaller.
+The default inference configuration removes final objects of 15 pixels or
+smaller to suppress very small residual puncta. The two configurations are kept
+separate so that the packaged example is exactly reproducible while new datasets
+can use the more conservative default.
 
 ## Baselines
 

@@ -3,8 +3,7 @@
 ## Intended use
 
 LD-StarDist segments bright, compact lipid-droplet instances in two-dimensional
-fluorescence CLSM images and produces morphology tables. The released workflow
-was developed using live-cell BODIPY 493/503 images from BxPC-3 and HeLa fields.
+fluorescence CLSM images and produces object- and image-level morphology tables.
 
 ## Model and inference design
 
@@ -21,21 +20,19 @@ The released weights were trained with 500 synthetic LD-like images and 80
 synthetic validation images. The synthetic images represent compact,
 PSF-blurred fluorescent structures with variable size, brightness, overlap, and
 noise. Thresholds were optimized on the synthetic validation data; LD-specific
-postprocessing parameters were adjusted against the manually curated ROI set.
+postprocessing parameters were adjusted for real BODIPY-stained CLSM images.
 
-## Internal evaluation
+## Included real-image example
 
-Five ROI images contained a mean of 194.6 manually annotated LD instances per
-image. LD-StarDist achieved mean binary Dice 0.726, instance F1 0.525 at IoU
-0.5, and centroid F1 0.770 within 5 pixels.
-
-The same five images contributed to parameter adjustment and evaluation.
-Therefore, these values quantify internal agreement and must not be interpreted
-as independent external generalization performance.
+The lightweight example contains 38 manually annotated and 42 predicted LD
+instances. Its input, GT, prediction, single-image segmentation metrics, and
+morphology tables are included under `example_data/real_gt_bxpc3_019`. This
+example demonstrates the software outputs and is not an external validation
+set.
 
 ## Limitations
 
-- Tested on one 2-D CLSM acquisition protocol and two cell lines.
+- Tested on a limited set of 2-D BODIPY-stained CLSM images.
 - The default residual floor of 10 intensity units reflects the original
   image scale; inspect or adjust it for other bit depths.
 - Small, dim LDs may be removed by intensity-core refinement.
@@ -43,8 +40,6 @@ as independent external generalization performance.
 - Field-level cell-count normalization is not single-cell LD assignment.
 - Morphology values in pixels require a calibrated pixel size for physical
   units.
-- Biological group comparisons require independent experimental replicates;
-  multiple image fields from one dish are not independent biological samples.
 
 ## Out-of-scope use
 

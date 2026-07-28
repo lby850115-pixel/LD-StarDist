@@ -36,7 +36,7 @@ def main() -> None:
     )
     parser.add_argument(
         "--config",
-        default=str(ROOT / "configs" / "paper_inference.yaml"),
+        default=str(ROOT / "configs" / "default_inference.yaml"),
     )
     parser.add_argument("--cell-counts", default="", help="Optional cell-count CSV")
     parser.add_argument("--channel", type=int, default=1, help="Channel for RGB/RGBA TIFF")

@@ -61,7 +61,7 @@ def refine_intensity_cores(
         threshold = float(np.percentile(values, percentile))
         core = candidate & (raw_normalized >= threshold)
         core = _largest_component(core)
-        # Reproduce the scikit-image 0.26 behavior used for the paper outputs:
+        # Reproduce the scikit-image 0.26 behavior used for released outputs:
         # components at or below the configured cutoff are removed.
         if int(core.sum()) <= min_area:
             continue

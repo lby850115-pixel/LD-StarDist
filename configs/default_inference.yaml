@@ -1,4 +1,4 @@
-# Parameters used for the 43-image morphology analysis.
+# Default parameters for LD-StarDist inference and morphology analysis.
 ld_stardist:
   norm_pmin: 1.0
   norm_pmax: 99.8

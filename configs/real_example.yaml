@@ -1,5 +1,5 @@
-# Parameters used for internal evaluation on five manually annotated ROI images.
-# Objects of 8 pixels or smaller are removed in cropped ROIs.
+# Parameters used for the included real-image example.
+# Objects of 8 pixels or smaller are removed in this cropped ROI.
 ld_stardist:
   norm_pmin: 1.0
   norm_pmax: 99.8

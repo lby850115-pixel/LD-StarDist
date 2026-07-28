@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use LD-StarDist, please cite this repository and the associated paper when available."
+message: "If you use LD-StarDist, please cite this software repository."
 title: "LD-StarDist"
 type: software
 version: 0.1.0

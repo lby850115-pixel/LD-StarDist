@@ -13,7 +13,7 @@ from ld_stardist.visualization import save_boundary_overlay
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run paper baseline methods.")
+    parser = argparse.ArgumentParser(description="Run baseline segmentation methods.")
     parser.add_argument("--input", required=True)
     parser.add_argument("--output", required=True)
     parser.add_argument("--method", choices=["watershed", "cellpose"], required=True)
