@@ -1,0 +1,13 @@
+# Parameters used for the 43-image morphology analysis.
+ld_stardist:
+  norm_pmin: 1.0
+  norm_pmax: 99.8
+  background_sigma: 50.0
+  residual_floor: 10.0
+  probability_threshold: 0.570153172800403
+  nms_threshold: 0.5
+  scale: 1.0
+  candidate_max_area: 2000
+  candidate_min_mean_intensity: 0.15
+  intensity_core_percentile: 80.0
+  final_min_area: 15  # Objects with area <= 15 pixels are removed.

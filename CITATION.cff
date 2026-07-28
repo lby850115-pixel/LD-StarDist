@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use LD-StarDist, please cite this repository and the associated paper when available."
+title: "LD-StarDist"
+type: software
+version: 0.1.0
+date-released: 2026-07-28
+authors:
+  - family-names: Liu
+    given-names: Bingyang
+    email: lby850115@gmail.com
+repository-code: "https://github.com/lby850115-pixel/LD-StarDist"
+license: MIT
+keywords:
+  - lipid droplets
+  - instance segmentation
+  - StarDist
+  - confocal microscopy
+  - morphology analysis

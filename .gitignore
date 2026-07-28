@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.env
+
+data/
+outputs/
+results/
+checkpoints/
+*.log
+*.tmp
+
+# Keep only the released model files explicitly added to models/ld_stardist.
+models/**/logs/
+models/**/weights_last.h5
+models/**/weights_now.h5
