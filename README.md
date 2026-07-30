@@ -148,13 +148,15 @@ python scripts/infer.py \
   --no-overlay
 
 python scripts/evaluate_gt.py \
-  --predictions predictions \
-  --ground-truth gt \
+  --predictions outputs/real_example/input_ld_channel_labels.tif \
+  --ground-truth example_data/real_gt_bxpc3_019/ground_truth_labels.tif \
   --output outputs/gt_metrics.csv
 ```
 
 Evaluation includes binary Dice, instance precision/recall/F1 at IoU 0.3 and
-0.5, centroid F1 within 5 pixels, object counts, and median object area.
+0.5, centroid F1 within 5 pixels, object counts, and median object area. For
+batch evaluation, pass prediction and GT directories whose files share a common
+stem and the configured suffixes.
 
 ## Baselines
 

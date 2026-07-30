@@ -21,7 +21,7 @@ class LDStarDistConfig:
     candidate_max_area: int = 2000
     candidate_min_mean_intensity: float = 0.15
     intensity_core_percentile: float = 80.0
-    final_min_area: int = 15
+    final_min_area: int = 8
 
     @classmethod
     def from_mapping(cls, mapping: dict) -> "LDStarDistConfig":

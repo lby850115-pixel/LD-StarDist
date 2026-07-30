@@ -35,17 +35,28 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    prediction_dir = Path(args.predictions)
-    gt_dir = Path(args.ground_truth)
+    prediction_source = Path(args.predictions)
+    gt_source = Path(args.ground_truth)
     rows: list[dict] = []
-    for prediction_path in find_tiff_files(prediction_dir):
-        if not prediction_path.name.endswith(args.prediction_suffix):
-            continue
-        stem = prediction_path.name[: -len(args.prediction_suffix)]
-        gt_path = gt_dir / f"{stem}{args.gt_suffix}"
-        if not gt_path.exists():
-            print(f"Skipping {prediction_path.name}: missing {gt_path.name}")
-            continue
+    if prediction_source.is_file() and gt_source.is_file():
+        pairs = [(prediction_source.stem, prediction_source, gt_source)]
+    elif prediction_source.is_dir() and gt_source.is_dir():
+        pairs = []
+        for prediction_path in find_tiff_files(prediction_source):
+            if not prediction_path.name.endswith(args.prediction_suffix):
+                continue
+            stem = prediction_path.name[: -len(args.prediction_suffix)]
+            gt_path = gt_source / f"{stem}{args.gt_suffix}"
+            if not gt_path.exists():
+                print(f"Skipping {prediction_path.name}: missing {gt_path.name}")
+                continue
+            pairs.append((stem, prediction_path, gt_path))
+    else:
+        raise SystemExit(
+            "--predictions and --ground-truth must both be files or both be directories."
+        )
+
+    for stem, prediction_path, gt_path in pairs:
         row = evaluate_instance_labels(
             load_labels(prediction_path),
             load_labels(gt_path),

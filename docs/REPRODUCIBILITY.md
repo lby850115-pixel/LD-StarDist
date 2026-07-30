@@ -21,11 +21,9 @@ Common settings:
 | Minimum normalized candidate mean intensity | 0.15 |
 | Intensity-core percentile | 80 |
 
-The included real-image example removes final objects of 8 pixels or smaller.
-The default inference configuration removes final objects of 15 pixels or
-smaller to suppress very small residual puncta. The two configurations are kept
-separate so that the packaged example is exactly reproducible while new datasets
-can use the more conservative default.
+The manuscript workflow and the included real-image example remove final
+objects of 8 pixels or smaller. The same locked cutoff is used by the default
+inference configuration.
 
 ## Baselines
 
@@ -47,7 +45,11 @@ Watershed:
 - Difference-of-Gaussians sigma: 0.7 and 1.6 pixels.
 - Local-peak minimum distance: 3 pixels.
 - Relative peak threshold: 0.005.
-- Minimum area: 3 pixels.
+- Minimum retained area: 5 pixels.
+
+The watershed implementation preserves the marker-controlled instance labels
+after area filtering; adjacent watershed instances are not converted back to a
+single binary connected component.
 
 One fixed setting was applied to all images; no image-specific adjustment was
 used.

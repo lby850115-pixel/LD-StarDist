@@ -10,4 +10,4 @@ ld_stardist:
   candidate_max_area: 2000
   candidate_min_mean_intensity: 0.15
   intensity_core_percentile: 80.0
-  final_min_area: 15  # Objects with area <= 15 pixels are removed.
+  final_min_area: 8  # Objects with area <= 8 pixels are removed.

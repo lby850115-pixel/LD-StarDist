@@ -15,6 +15,7 @@ fluorescence CLSM images and produces object- and image-level morphology tables.
 - NMS threshold: 0.5.
 - LD-specific postprocessing: candidate area/intensity filtering followed by
   per-instance 80th-percentile intensity-core refinement.
+- Final minimum-area cutoff: objects of 8 pixels or smaller are removed.
 
 The released weights were trained with 500 synthetic LD-like images and 80
 synthetic validation images. The synthetic images represent compact,

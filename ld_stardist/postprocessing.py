@@ -48,7 +48,7 @@ def refine_intensity_cores(
     labels: np.ndarray,
     raw_normalized: np.ndarray,
     percentile: float = 80.0,
-    min_area: int = 15,
+    min_area: int = 8,
 ) -> np.ndarray:
     """Contract each candidate instance toward its bright fluorescence core."""
     output = np.zeros(labels.shape, dtype=np.uint32)

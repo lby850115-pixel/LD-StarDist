@@ -4,11 +4,11 @@ import numpy as np
 from scipy import ndimage as ndi
 from skimage.feature import peak_local_max
 from skimage.filters import gaussian
-from skimage.measure import label
+from skimage.measure import label, regionprops
 from skimage.morphology import disk, white_tophat
 from skimage.segmentation import watershed
 
-from .postprocessing import filter_instances
+from .postprocessing import filter_instances, relabel_sequential
 from .preprocessing import normalize_percentile, preprocess_cellpose
 
 
@@ -18,9 +18,19 @@ def _remove_small_binary_objects(mask: np.ndarray, min_area: int) -> np.ndarray:
         return np.zeros(mask.shape, dtype=bool)
     areas = np.bincount(components.ravel())
     # Match remove_small_objects(..., min_size=...) in scikit-image 0.26.
-    keep = areas > min_area
+    keep = areas >= min_area
     keep[0] = False
     return keep[components]
+
+
+def _remove_small_labeled_objects(labels: np.ndarray, min_area: int) -> np.ndarray:
+    """Filter labeled instances by area without merging adjacent labels."""
+    output = np.zeros(labels.shape, dtype=np.uint32)
+    for region in regionprops(labels):
+        if int(region.area) < min_area:
+            continue
+        output[labels == region.label] = int(region.label)
+    return relabel_sequential(output)
 
 
 def watershed_ld(
@@ -31,7 +41,7 @@ def watershed_ld(
     dog_sigma_large: float = 1.6,
     peak_min_distance: int = 3,
     peak_relative_threshold: float = 0.005,
-    min_area: int = 3,
+    min_area: int = 5,
 ) -> np.ndarray:
     positive = image[image > 0]
     if positive.size == 0:
@@ -68,7 +78,7 @@ def watershed_ld(
         markers = label(foreground).astype(np.int32)
     distance = ndi.distance_transform_edt(foreground)
     segmented = watershed(-distance, markers, mask=foreground)
-    return label(_remove_small_binary_objects(segmented > 0, min_area)).astype(np.uint32)
+    return _remove_small_labeled_objects(segmented, min_area)
 
 
 class CellposeLDBaseline:
