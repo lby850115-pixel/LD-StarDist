@@ -119,7 +119,7 @@ python scripts/generate_synthetic_training_data.py \
 python scripts/train.py \
   --data data/synthetic \
   --output-model models/my_ld_stardist \
-  --epochs 20 \
+  --epochs 200 \
   --steps-per-epoch 100
 ```
 
