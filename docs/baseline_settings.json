@@ -1,0 +1,43 @@
+{
+  "StarDist_pretrained": {
+    "method": "StarDist_pretrained",
+    "settings": {
+      "scale": 1.5,
+      "probability": 0.6,
+      "nms": 0.55
+    },
+    "weight_sha256": "42202bd269c8106782316f1a2c75afb3f5ffa65e525c2e155ee0ced3a95da349"
+  },
+  "Cellpose": {
+    "parameters": {
+      "preprocess": "shared",
+      "diameter": 8.0,
+      "cellprob_threshold": 0.0,
+      "flow_threshold": 0.4,
+      "min_size": 3,
+      "area_min": 3,
+      "area_max": 2000,
+      "normalize": false
+    },
+    "selection": "macro F1 at 0.36075 um on the development images, then macro precision, then profile name",
+    "weight_sha256": "6f212768711aa8f4c9d528f4529a0aa87c662d7b8eb525fe4cbe15e36207c4d7"
+  },
+  "Watershed": {
+    "method": "Watershed",
+    "settings": {
+      "foreground_percentile": 80.0,
+      "peak_min_distance": 5,
+      "peak_relative_threshold": 0.005,
+      "min_area": 3
+    }
+  },
+  "LoG": {
+    "method": "LoG",
+    "settings": {
+      "sigma_min": 1.0,
+      "sigma_max": 3.0,
+      "radius": 2.5,
+      "threshold": 0.45
+    }
+  }
+}

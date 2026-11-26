@@ -1,0 +1,72 @@
+{
+  "input": {
+    "native_pixel_um": 0.12025,
+    "bit_depth": 8,
+    "size_px": [
+      1024,
+      1024
+    ],
+    "BODIPY_RGB_channel": 1,
+    "OA_LD540_RGB_channel": 0,
+    "OA_artifact_box_xyxy": [
+      920,
+      970,
+      1024,
+      1024
+    ],
+    "dimensionality": "single 2D LD plane",
+    "channel_index_RGB": 1,
+    "background_sigma_native_px": 8.0,
+    "normalize_percentiles": [
+      1.0,
+      99.8
+    ],
+    "positive_background_residual": true
+  },
+  "native_pixel_size_um_in_this_dataset": 0.12025,
+  "clusters": {
+    "level": 0.68,
+    "min_area_um2": 3.0,
+    "min_high_share": 0.2,
+    "min_missing_fraction": 0.35,
+    "max_solidity": 0.86
+  },
+  "native_inference": {
+    "scale": 1.75,
+    "probability": 0.3,
+    "nms": 0.15
+  },
+  "boundary_refinement": {
+    "raw_smoothing_sigma_px": 0.55,
+    "background_sigma_px": 8.0,
+    "seed_core_percentile": 80,
+    "core_percentile_fraction": 0.75,
+    "maximum_growth_native_px": 2.0,
+    "local_ring_MAD_multiplier": 1.5,
+    "retain_native_labels": true
+  },
+  "low_probability": 0.15,
+  "raw_confirmation": {
+    "min_candidate_area_um2": 0.3,
+    "min_added_area_um2": 0.45,
+    "max_candidate_area_um2": 3.0,
+    "min_solidity": 0.84,
+    "max_eccentricity": 0.85,
+    "max_main_area_overlap": 0.18,
+    "min_existing_centroid_distance_um": 0.36075,
+    "min_raw_median_fraction": 0.64,
+    "min_contrast_fraction": 0.55,
+    "noise_MAD_multiplier": 5.0,
+    "background_ring_radius_multiples": [
+      2.45,
+      3.25
+    ],
+    "field_raw_reference_percentile": 99.9
+  },
+  "simple_minimum_instance_size_cutoff": null,
+  "weights_sha256": {
+    "thresholds.json": "2ae16a140e537731ef502a5149a607ee35915467bc6f8bb27fd10e248dce5cde",
+    "config.json": "53d5c9e288f92e355ce80da28778f3e462f0cc540dbecf21cad1bc60845752e3",
+    "weights_last.h5": "5710ec92dc90f0b3d9492abf467128489b9efb6b4a01ebd53bbbfb22700f56d2"
+  }
+}

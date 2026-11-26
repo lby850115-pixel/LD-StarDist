@@ -1,2 +1,0 @@
-group,filename,n_ld,mean_area_px,median_area_px,total_area_px,mean_equivalent_diameter_px,median_equivalent_diameter_px,mean_circularity,median_circularity,mean_eccentricity,mean_intensity,relative_path,candidate_count,filtered_count
-,input_ld_channel.tif,42,37.80952380952381,32.5,1588.0,6.65310448022891,6.432560650425749,0.4833663800840204,0.49378757168411014,0.6550371983799943,0.9907419766698565,input_ld_channel.tif,43,43

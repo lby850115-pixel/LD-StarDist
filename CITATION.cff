@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use LD-StarDist, please cite this software repository."
 title: "LD-StarDist"
 type: software
-version: 0.1.0
-date-released: 2026-07-28
+version: 1.0.0
+date-released: 2026-11-26
 authors:
   - family-names: Liu
     given-names: Bingyang

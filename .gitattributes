@@ -1,0 +1,7 @@
+*.tsv whitespace=-blank-at-eol
+*.tif binary
+*.png binary
+*.npz binary
+*.npy binary
+*.zip binary
+*.h5 binary
